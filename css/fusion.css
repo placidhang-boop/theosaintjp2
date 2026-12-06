@@ -1,0 +1,95 @@
+/* Fusion fidèle : éléments de présentation repris de style(1).css,
+   adaptés aux composants et au contenu déjà présents dans index.html.
+   Palette institutionnelle et fonctionnalités du site conservées. */
+:root {
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Inter", Arial, sans-serif;
+}
+
+/* En-tête translucide et menu déroulant en panneau multi-colonnes,
+   inspirés du header et du mega-menu de fus 20 fev(2).html. */
+.site-header {
+  background: rgba(255, 255, 255, .90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dropdown {
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(190px, 1fr));
+  gap: 4px 18px;
+  width: min(560px, calc(100vw - 48px));
+  padding: 24px;
+  border-top: 0;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+  transform: translate(-50%, 10px);
+}
+.nav-group:hover .dropdown,
+.nav-group:focus-within .dropdown,
+.nav-group.open .dropdown {
+  transform: translate(-50%, 0);
+}
+.dropdown a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: color .3s ease, background .3s ease, transform .3s ease;
+}
+.dropdown a:hover {
+  color: var(--navy);
+  background: var(--paper);
+  transform: translateX(3px);
+}
+
+/* Le panneau de verre dépoli du diaporama reprend le slide-content
+   de la source, sans changer les textes ni les images du site. */
+.hero-content {
+  width: min(780px, calc(100% - 64px));
+  margin-left: max(32px, calc((100vw - var(--container)) / 2));
+  padding: 34px 38px 38px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, .28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Effet de profondeur repris des cartes 3D de la feuille de style source,
+   appliqué uniquement aux cartes déjà existantes. */
+.year-card,
+.news-card,
+.publication-card {
+  transform-style: preserve-3d;
+  transition: transform .45s ease, background .45s ease, border-color .45s ease;
+}
+.year-card:hover,
+.news-card:hover,
+.publication-card:hover {
+  transform: perspective(1500px) rotateY(2deg) rotateX(1deg) translateY(-5px);
+}
+
+@media (max-width: 760px) {
+  .dropdown {
+    left: auto;
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 5px 0 5px 15px;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+  .nav-group:hover .dropdown,
+  .nav-group:focus-within .dropdown,
+  .nav-group.open .dropdown {
+    transform: none;
+  }
+  .hero-content {
+    width: min(100% - 40px, 620px);
+    margin-inline: auto;
+    padding: 24px 20px;
+  }
+}
